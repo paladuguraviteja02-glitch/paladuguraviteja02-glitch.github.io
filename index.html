@@ -1,0 +1,855 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ravi Teja | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #080b14;
+    --card: #111625;
+    --text: #f5f5ff;
+    --muted: #a0a6ba;
+    --purple: #a78bfa;
+    --blue: #60a5fa;
+    --border: rgba(255,255,255,0.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: 88%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(8,11,20,0.85);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--purple);
+}
+
+.menu-btn {
+    display: none;
+    font-size: 27px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: white;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: #7c3aed;
+    filter: blur(180px);
+    opacity: 0.22;
+    right: 5%;
+    top: 20%;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid rgba(167,139,250,0.4);
+    border-radius: 30px;
+    color: var(--purple);
+    font-size: 13px;
+    margin-bottom: 25px;
+    background: rgba(167,139,250,0.08);
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(43px, 7vw, 76px);
+    line-height: 1.12;
+    margin-bottom: 20px;
+}
+
+.gradient {
+    background: linear-gradient(90deg,#a78bfa,#60a5fa);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.9;
+    max-width: 650px;
+    margin-bottom: 32px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 14px 25px;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.3s;
+    display: inline-block;
+    border: 1px solid var(--border);
+}
+
+.btn-primary {
+    background: linear-gradient(90deg,#8b5cf6,#6366f1);
+    border: none;
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(139,92,246,0.2);
+}
+
+section {
+    padding: 105px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading small {
+    color: var(--purple);
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.section-heading h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 38px;
+    margin-top: 12px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 35px;
+}
+
+.about-card, .info-card, .skill-card,
+.project-card, .education-card, .achievement-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px;
+    transition: 0.3s;
+}
+
+.about-card:hover, .info-card:hover,
+.skill-card:hover, .project-card:hover,
+.education-card:hover, .achievement-card:hover {
+    border-color: rgba(167,139,250,0.5);
+    transform: translateY(-5px);
+}
+
+.about-card h3 {
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.about-card p {
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.info-card {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.info-icon {
+    font-size: 26px;
+}
+
+.info-card h4 {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.info-card p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.skill-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.skill-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.skill-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 25px;
+}
+
+.project-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.project-top {
+    height: 155px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+    background: linear-gradient(135deg,#25204b,#152c50);
+}
+
+.project-content {
+    padding: 27px;
+}
+
+.project-content h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.project-content p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tech span {
+    padding: 7px 11px;
+    border-radius: 6px;
+    background: rgba(167,139,250,0.1);
+    color: var(--purple);
+    font-size: 11px;
+}
+
+.education-card {
+    max-width: 750px;
+    margin: auto;
+    position: relative;
+    border-left: 3px solid var(--purple);
+}
+
+.education-card h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.education-card p {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.edu-label {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--purple);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.achievement-card {
+    max-width: 650px;
+    margin: auto;
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.certificate-icon {
+    font-size: 50px;
+}
+
+.achievement-card h3 {
+    margin-bottom: 10px;
+}
+
+.achievement-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.contact-box {
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+    padding: 50px 30px;
+    background: linear-gradient(135deg,#19152e,#101c32);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+}
+
+.contact-box h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.contact-box p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+footer {
+    padding: 30px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer span {
+    color: var(--purple);
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width:768px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: #111625;
+        flex-direction: column;
+        padding: 25px;
+        gap: 22px;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .about-grid, .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    section {
+        padding: 75px 0;
+    }
+
+    .hero h1 {
+        font-size: 47px;
+    }
+
+    .section-heading h2 {
+        font-size: 31px;
+    }
+
+    .achievement-card {
+        align-items: flex-start;
+    }
+}
+
+@media(max-width:400px) {
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="container navbar">
+        <a href="#home" class="logo">R<span>.</span>T</a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+    </div>
+</nav>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+    <div class="container hero-content">
+        <div class="tag">✦ Computer Science Student</div>
+
+        <h1>
+            Hi, I'm <span class="gradient">Ravi Teja</span><br>
+            Aspiring Developer.
+        </h1>
+
+        <p>
+            I am an undergraduate student passionate about technology,
+            programming and building creative digital solutions.
+            I enjoy learning new technologies and turning ideas into
+            real-world projects.
+        </p>
+
+        <div class="buttons">
+            <a href="#projects" class="btn btn-primary">Explore My Work ↗</a>
+            <a href="#contact" class="btn">Contact Me</a>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+    <div class="container">
+        <div class="section-heading reveal">
+            <small>GET TO KNOW ME</small>
+            <h2>About Me</h2>
+            <p>A little introduction about myself.</p>
+        </div>
+
+        <div class="about-grid reveal">
+            <div class="about-card">
+                <h3>Who Am I? 👨‍💻</h3>
+                <p>
+                    Hello! I'm Ravi Teja, an undergraduate student at
+                    Vignan's Foundation for Science, Technology and Research.
+                </p>
+                <p>
+                    I have an interest in programming, web development
+                    and machine learning. I enjoy exploring new concepts,
+                    improving my technical knowledge and developing
+                    practical projects.
+                </p>
+                <p>
+                    My goal is to become a skilled software developer
+                    and contribute to innovative technology solutions.
+                </p>
+            </div>
+
+            <div>
+                <div class="info-card">
+                    <div class="info-icon">🎓</div>
+                    <div>
+                        <h4>Education</h4>
+                        <p>Undergraduate Student</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">💻</div>
+                    <div>
+                        <h4>Interests</h4>
+                        <p>Web Development & Machine Learning</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🚀</div>
+                    <div>
+                        <h4>Goal</h4>
+                        <p>Software Developer</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">📍</div>
+                    <div>
+                        <h4>Location</h4>
+                        <p>Andhra Pradesh, India</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+    <div class="container">
+        <div class="section-heading reveal">
+            <small>MY EXPERTISE</small>
+            <h2>Technical Skills</h2>
+            <p>Technologies and skills I am learning and practicing.</p>
+        </div>
+
+        <div class="skills-grid reveal">
+
+            <div class="skill-card">
+                <div class="skill-icon">🐍</div>
+                <h3>Python</h3>
+                <p>Programming Language</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">🌐</div>
+                <h3>HTML</h3>
+                <p>Web Structure</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">🎨</div>
+                <h3>CSS</h3>
+                <p>Web Styling</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">⚡</div>
+                <h3>JavaScript</h3>
+                <p>Web Interactivity</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">⚛️</div>
+                <h3>React</h3>
+                <p>Frontend Development</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">🧠</div>
+                <h3>Problem Solving</h3>
+                <p>Logical Thinking</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+    <div class="container">
+        <div class="section-heading reveal">
+            <small>MY WORK</small>
+            <h2>Featured Projects</h2>
+            <p>Some of my academic and development projects.</p>
+        </div>
+
+        <div class="projects-grid reveal">
+
+            <div class="project-card">
+                <div class="project-top">🍽️</div>
+
+                <div class="project-content">
+                    <h3>Hotel Sindhuri Website</h3>
+
+                    <p>
+                        A premium restaurant website for Hotel Sindhuri
+                        Family Restaurant, Vinukonda. Includes a dynamic
+                        menu, bestsellers and an administration panel
+                        for managing restaurant menu items.
+                    </p>
+
+                    <div class="tech">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                        <span>Node.js</span>
+                        <span>PostgreSQL</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-top">🤖</div>
+
+                <div class="project-content">
+                    <h3>Diabetes Prediction</h3>
+
+                    <p>
+                        A machine learning project that uses the
+                        Gaussian Naive Bayes classification algorithm
+                        to predict diabetes based on medical dataset
+                        features.
+                    </p>
+
+                    <div class="tech">
+                        <span>Python</span>
+                        <span>Machine Learning</span>
+                        <span>GaussianNB</span>
+                        <span>Pandas</span>
+                        <span>Scikit-learn</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-top">🚨</div>
+
+                <div class="project-content">
+                    <h3>Accident Detection & Emergency Alert</h3>
+
+                    <p>
+                        An academic project concept focused on detecting
+                        road accidents and generating emergency alerts
+                        to support faster emergency response.
+                    </p>
+
+                    <div class="tech">
+                        <span>Academic Project</span>
+                        <span>Accident Detection</span>
+                        <span>Emergency Alerts</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+    <div class="container">
+        <div class="section-heading reveal">
+            <small>MY ACADEMIC JOURNEY</small>
+            <h2>Education</h2>
+        </div>
+
+        <div class="education-card reveal">
+            <div class="tag">Undergraduate</div>
+
+            <h3>Vignan's Foundation for Science, Technology and Research</h3>
+
+            <p>
+                Currently pursuing undergraduate studies.
+            </p>
+
+            <span class="edu-label">Academic Score: 6.48 (as provided)</span>
+        </div>
+    </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+
+<section id="achievements">
+    <div class="container">
+        <div class="section-heading reveal">
+            <small>RECOGNITION</small>
+            <h2>Achievements & Certifications</h2>
+        </div>
+
+        <div class="achievement-card reveal">
+            <div class="certificate-icon">🏆</div>
+
+            <div>
+                <h3>Cambridge Certificate</h3>
+                <p>
+                    Earned a Cambridge certificate demonstrating
+                    learning and achievement in English language studies.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+    <div class="container">
+        <div class="contact-box reveal">
+            <div class="section-heading">
+                <small>GET IN TOUCH</small>
+                <h2>Let's Connect!</h2>
+            </div>
+
+            <p>
+                I'm always interested in learning, collaborating
+                and exploring new opportunities. Feel free to connect
+                with me.
+            </p>
+
+            <a href="mailto:yourmail@example.com"
+               class="btn btn-primary">
+                Send Me an Email ↗
+            </a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>Designed & Built by <span>Ravi Teja</span></p>
+    <p style="margin-top:10px">
+        © <span id="year"></span> All Rights Reserved.
+    </p>
+</footer>
+
+<script>
+
+// Mobile Navigation
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("show");
+    menuBtn.textContent =
+        navLinks.classList.contains("show") ? "✕" : "☰";
+});
+
+// Close menu after clicking a link
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+        menuBtn.textContent = "☰";
+    });
+});
+
+// Scroll Reveal Animation
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+// Dynamic Footer Year
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
